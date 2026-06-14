@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Represents a registered player in the ASKI game system.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The unique Firebase Authentication UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display or player name."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "User's avatar URL or illustration code."
+        },
+        "balanceASKI": {
+          "type": "integer",
+          "description": "Virtual currency balance of the player."
+        },
+        "completedVideos": {
+          "type": "array",
+          "description": "List of completed video lesson IDs."
+        },
+        "achievements": {
+          "type": "array",
+          "description": "List of unlocked achievement IDs."
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Total number of games completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when player profile was registered."
+        }
+      },
+      "required": ["uid", "displayName", "balanceASKI"]
+    },
+    "Game": {
+      "title": "Multiplayer Game Lobby",
+      "description": "Represents the active financial board game room state.",
+      "type": "object",
+      "properties": {
+        "gameId": {
+          "type": "string",
+          "description": "The unique ID of the game room."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "playing", "finished"],
+          "description": "Current phase of the game."
+        },
+        "creatorId": {
+          "type": "string",
+          "description": "The UID of the host player."
+        },
+        "players": {
+          "type": "array",
+          "description": "Array of player metadata and budgets."
+        },
+        "turnIndex": {
+          "type": "integer",
+          "description": "Index of the player whose turn it currently is."
+        },
+        "dieResult": {
+          "type": "integer",
+          "description": "Outcome of the last dice roll."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when game session was initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of the last game state change."
+        },
+        "gameLog": {
+          "type": "array",
+          "description": "Running text ledger of activities in game."
+        }
+      },
+      "required": ["gameId", "status", "creatorId", "players", "turnIndex"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Read and write user profile details."
+    },
+    "games/{gameId}": {
+      "schema": "Game",
+      "description": "Real-time game lobby syncing for multiplayer dice rolling and financial events."
+    }
+  }
+}

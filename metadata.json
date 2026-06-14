@@ -1,0 +1,6 @@
+{
+  "name": "Ascendo Space",
+  "description": "Ascendo Space - Interactive financial education board game platform with surveys, educational videos, trainer support, and ASKI token rewards.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
